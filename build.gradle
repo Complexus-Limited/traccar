@@ -11,8 +11,8 @@ repositories {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 compileJava.options.encoding = "UTF-8"
@@ -103,7 +103,7 @@ dependencies {
     implementation "com.bucket4j:bucket4j_jdk17-core:8.17.0"
     implementation "com.google.inject:guice:$guiceVersion"
     implementation "com.google.inject.extensions:guice-servlet:$guiceVersion"
-    implementation "org.glassfish:jakarta.json:2.0.1"
+    implementation "org.eclipse.parsson:parsson:1.1.2"
     implementation "com.sun.mail:jakarta.mail:2.0.2"
     implementation platform("org.eclipse.jetty:jetty-bom:$jettyVersion")
     implementation platform("org.eclipse.jetty.ee10:jetty-ee10-bom:$jettyVersion")
