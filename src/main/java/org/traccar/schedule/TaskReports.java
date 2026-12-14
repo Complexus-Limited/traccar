@@ -137,7 +137,11 @@ public class TaskReports extends SingleScheduleTask {
         ReportMailer reportMailer = injector.getInstance(ReportMailer.class);
         for (User user : users) {
             actionLogger.report(null, user.getId(), true, report.getType(), from, to, deviceIds, groupIds);
-            reportMailer.sendAsync(user, url.toString());
+            String reportType = report.getType();
+            String reportName = Character.toUpperCase(reportType.charAt(0)) + reportType.substring(1);
+            String reportDescription = report.getDescription();
+
+            reportMailer.sendAsync(user, url.toString(), reportName, reportDescription);
         }
     }
 

@@ -1,9 +1,10 @@
-#set($subject = "Report")
-#set($digest = "Scheduled report is ready: $webUrl$reportUrl")
+#set ($reportName = "$reportType.substring(0,1).toUpperCase()$reportType.substring(1)")
+#set ($subject = "$reportName Report")
+#set ($digest = "$reportDescription - Your $reportType Report is ready: $webUrl$reportUrl")
 <!DOCTYPE html>
 <html>
 <body>
-Scheduled report is ready:<br>
+$reportDescription Scheduled $reportType Report is ready:<br>
 <a href="$webUrl$reportUrl">$webUrl$reportUrl</a><br>
 </body>
 </html>

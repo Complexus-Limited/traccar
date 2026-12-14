@@ -15,6 +15,9 @@
  */
 package org.traccar.reports.common;
 
+import java.io.ByteArrayOutputStream;
+import java.util.concurrent.ExecutorService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.traccar.api.security.PermissionsService;
@@ -27,8 +30,6 @@ import jakarta.activation.DataHandler;
 import jakarta.inject.Inject;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.util.ByteArrayDataSource;
-import java.io.ByteArrayOutputStream;
-import java.util.concurrent.ExecutorService;
 
 public class ReportMailer {
 
@@ -68,12 +69,14 @@ public class ReportMailer {
         });
     }
 
-    public void sendAsync(User user, String url) {
+        public void sendAsync(User user, String url, String reportType, String reportDescription) {
         executorService.submit(() -> {
             try {
                 var velocityContext = textTemplateFormatter.prepareContext(
                         permissionsService.getServer(), user, TokenPurpose.NOTIFICATIONS);
                 velocityContext.put("reportUrl", url);
+                velocityContext.put("reportType", reportType);
+                velocityContext.put("reportDescription", reportDescription);
                 var fullMessage = textTemplateFormatter.formatMessage(velocityContext, "scheduledReport", false);
                 mailManager.sendMessage(user, false, fullMessage.subject(), fullMessage.body()).get();
             } catch (Exception e) {
