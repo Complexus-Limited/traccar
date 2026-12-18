@@ -15,7 +15,6 @@
  */
 package org.traccar.notificators;
 
-import org.traccar.helper.WebHelper;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.traccar.config.Config;
 import org.traccar.config.Keys;
@@ -101,7 +100,7 @@ public class NotificatorPushover extends Notificator {
         message.expire = 300;
         message.sound = "persistent";
 
-        return WebHelper.post(client.target(url).request(), Entity.json(message), response -> {});
+        return WebHelper.post(client.target(pushoverurl).request(), Entity.json(message), response -> {});
     }
 
 }
